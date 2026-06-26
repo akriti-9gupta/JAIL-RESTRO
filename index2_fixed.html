@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Vishal The Jail Restro & Cafe — Ballia, U.P.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a84c;--gold-light:#e8c97a;--gold-dim:#9a7a2e;--dark:#0a0806;--dark2:#15110d;--dark3:#201a12;--dark4:#2a2218;--cream:#f5f0e8;--text-light:#c8bda0;--text-dim:#8a7d65;--green:#1a7a3c;--red:#a02020}
+html{scroll-behavior:smooth}
+body{font-family:'Crimson Pro',Georgia,serif;background:var(--dark);color:var(--cream);overflow-x:hidden}
+::selection{background:var(--gold);color:var(--dark)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--dark2)}::-webkit-scrollbar-thumb{background:var(--gold-dim)}
+*{cursor:none!important}
+#cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,168,76,0.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .15s ease}
+
+/* OFFER BANNER */
+.offer-banner{background:var(--gold);color:var(--dark);text-align:center;padding:8px 5%;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;position:relative;z-index:1000;display:flex;align-items:center;justify-content:center;gap:16px}
+.ob-close{background:none;border:none;color:var(--dark);font-size:1.2rem;opacity:.6;transition:opacity .2s}
+.ob-close:hover{opacity:1}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:998;transition:all .4s}
+nav.scrolled{background:rgba(10,8,6,0.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,168,76,0.15)}
+nav.with-banner{top:37px}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 5%}
+.nav-logo-wrap{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo-img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,168,76,0.4)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);letter-spacing:2px;line-height:1.2}
+.nav-brand small{font-family:'Crimson Pro',serif;font-size:.62rem;letter-spacing:4px;color:var(--text-light);display:block}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{color:var(--text-light);text-decoration:none;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--gold)}.nav-links a:hover::after{width:100%}
+.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:8px 20px;font-family:'Crimson Pro',serif;font-size:.76rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .3s}
+.nav-cta:hover{background:var(--gold);color:var(--dark)}
+.nav-hours{font-size:.65rem;letter-spacing:1px;color:var(--text-dim);display:flex;align-items:center;gap:6px}
+.hours-dot{width:6px;height:6px;border-radius:50%;background:#4caf50;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;transition:all .3s}
+.hamburger span{display:block;width:24px;height:1px;background:var(--gold);transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+.mobile-menu{display:none;position:fixed;top:66px;left:0;width:100%;background:rgba(10,8,6,.98);border-top:1px solid rgba(201,168,76,.15);z-index:997;padding:24px 5%;flex-direction:column;gap:16px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--text-light);text-decoration:none;font-size:1rem;letter-spacing:2px;text-transform:uppercase;padding:10px 0;border-bottom:1px solid rgba(201,168,76,.08);transition:color .3s}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* HERO */
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-slider{position:absolute;inset:0;z-index:0}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.hero-slide.active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover}
+.hero-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,8,6,.5) 0%,rgba(10,8,6,.2) 40%,rgba(10,8,6,.85) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 20px;max-width:900px}
+.hero-eyebrow{font-size:.72rem;letter-spacing:7px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:16px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';flex:1;max-width:60px;height:1px;background:var(--gold);opacity:.5}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,12vw,9rem);line-height:.9;color:var(--cream);letter-spacing:4px;margin-bottom:8px}
+.hero-title .gold{color:var(--gold)}
+.hero-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,2.5vw,1.4rem);color:var(--text-light);margin-bottom:44px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{padding:14px 40px;font-family:'Crimson Pro',serif;font-size:.95rem;letter-spacing:3px;text-transform:uppercase;text-decoration:none;transition:all .35s;display:inline-flex;align-items:center;gap:8px;border:none}
+.btn-solid{background:var(--gold);color:var(--dark);font-weight:600}
+.btn-solid:hover{background:var(--gold-light);transform:translateY(-3px);box-shadow:0 12px 40px rgba(201,168,76,.25)}
+.btn-ghost{border:1px solid rgba(201,168,76,.6);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px);background:transparent}
+.btn-sm{padding:9px 22px;font-size:.8rem;letter-spacing:2px}
+.hero-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text-dim);font-size:.62rem;letter-spacing:3px;text-transform:uppercase;animation:bounce 2s infinite}
+.scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--gold),transparent)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.hero-dots{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:8px}
+.hero-dot{width:20px;height:2px;background:rgba(245,240,232,.3);transition:all .4s}
+.hero-dot.active{background:var(--gold);width:40px}
+
+/* SECTIONS */
+section{padding:80px 5%}
+.ey{font-size:.68rem;letter-spacing:6px;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.st{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);color:var(--cream);line-height:1.1}
+.sl{display:flex;align-items:center;gap:16px;margin:16px 0 40px}
+.sl::before{content:'';width:40px;height:1px;background:var(--gold)}
+.sl::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(201,168,76,.3),transparent)}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.2),transparent)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ABOUT */
+.about{background:var(--dark2);position:relative;overflow:hidden}
+.about::before{content:'JAIL';position:absolute;right:-5%;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:30vw;color:rgba(201,168,76,.03);pointer-events:none;line-height:1}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative}
+.about-text p{color:var(--text-light);font-size:1.1rem;line-height:1.85;margin-bottom:16px}
+.about-text p strong{color:var(--gold)}
+.astack{position:relative;height:440px}
+.aim{object-fit:cover;position:absolute;border:1px solid rgba(201,168,76,.2)}
+.aim.main{width:80%;height:360px;right:0;top:0}
+.aim.accent{width:55%;height:210px;left:0;bottom:0;border:2px solid var(--dark2);box-shadow:0 0 0 1px rgba(201,168,76,.3)}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,.1);margin-top:36px}
+.stat{background:var(--dark2);padding:18px;text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--gold);display:block;line-height:1}
+.stat-label{font-size:.68rem;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase;margin-top:5px;display:block}
+
+/* MENU */
+.menu-sec{background:var(--dark)}
+.mhr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;flex-wrap:wrap;gap:16px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tab{padding:8px 18px;font-family:'Crimson Pro',serif;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;background:transparent;border:1px solid rgba(201,168,76,.15);color:var(--text-dim);transition:all .3s;position:relative}
+.tab.active,.tab:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.tab .badge{position:absolute;top:-8px;right:-8px;background:var(--gold-dim);color:var(--cream);font-size:.58rem;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600}
+.tab.active .badge{background:var(--dark);color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:2px}
+.mc{background:var(--dark2);overflow:hidden;transition:all .4s;position:relative}
+.mc:hover{transform:translateY(-5px)}
+.mc:hover .mci img{transform:scale(1.08)}
+.mci{height:175px;overflow:hidden;background:var(--dark3);position:relative}
+.mci img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.vb{position:absolute;top:10px;left:10px;width:14px;height:14px;border:1.5px solid;display:flex;align-items:center;justify-content:center}
+.vb::before{content:'';width:7px;height:7px;border-radius:50%}
+.vb.veg{border-color:#4caf50}.vb.veg::before{background:#4caf50}
+.vb.non{border-color:#c62828}.vb.non::before{background:#c62828}
+.mcb{padding:16px 18px}
+.mcc{font-size:.6rem;letter-spacing:3px;color:var(--gold-dim);text-transform:uppercase;margin-bottom:4px}
+.mcn{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);margin-bottom:4px}
+.mcd{font-size:.87rem;color:var(--text-dim);font-style:italic;line-height:1.55;margin-bottom:12px}
+.mcf{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(201,168,76,.08);padding-top:10px}
+.mcp{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold)}
+.add-cart{background:var(--gold);color:var(--dark);border:none;padding:6px 14px;font-family:'Crimson Pro',serif;font-size:.78rem;letter-spacing:1px;font-weight:600;transition:all .3s}
+.add-cart:hover{background:var(--gold-light);transform:scale(1.05)}
+.add-cart.added{background:var(--green);color:#fff}
+
+/* CART */
+.cart-bubble{position:fixed;bottom:90px;right:24px;z-index:996;background:var(--gold);color:var(--dark);width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 4px 20px rgba(201,168,76,.4);transition:all .3s;display:none}
+.cart-bubble:hover{transform:scale(1.1)}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;width:20px;height:20px;border-radius:50%;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:sans-serif}
+
+/* GALLERY */
+.gallery-sec{background:var(--dark2)}
+.g-wrap{position:relative;overflow:hidden;margin-top:8px}
+.g-track{display:flex;transition:transform .7s cubic-bezier(.77,0,.175,1)}
+.g-slide{min-width:calc(33.333% - 3px);margin-right:3px;height:300px;overflow:hidden;flex-shrink:0;position:relative}
+.g-slide img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.g-slide:hover img{transform:scale(1.06)}
+.slabel{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(10,8,6,.85));padding:18px 14px 12px;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);transform:translateY(100%);transition:transform .4s}
+.g-slide:hover .slabel{transform:translateY(0)}
+.gctrl{display:flex;gap:12px;margin-top:20px;justify-content:center;align-items:center}
+.gbtn{width:42px;height:42px;border:1px solid rgba(201,168,76,.3);background:transparent;color:var(--gold);font-size:1.1rem;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.gbtn:hover{background:var(--gold);color:var(--dark)}
+.gdots{display:flex;gap:8px}
+.gdot{width:22px;height:2px;background:rgba(201,168,76,.25);transition:all .3s}
+.gdot.active{background:var(--gold);width:40px}
+
+/* SPECIALS */
+.sp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.spc{position:relative;height:300px;overflow:hidden}
+.spc img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.spc:hover img{transform:scale(1.08)}
+.sov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.9) 0%,rgba(10,8,6,.2) 60%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+.stag{font-size:.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.sname{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--cream);margin-bottom:4px}
+.sdesc{font-size:.88rem;color:var(--text-light);font-style:italic}
+.sp-grid .spc:first-child{grid-row:span 2;height:auto}
+
+/* EXPERIENCE */
+.exp-sec{background:var(--dark3);padding:90px 5%}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(201,168,76,.1)}
+.expc{background:var(--dark3);padding:36px 24px;text-align:center;transition:background .4s}
+.expc:hover{background:var(--dark4)}
+.expi{font-size:2rem;margin-bottom:16px;display:block}
+.expt{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--cream);margin-bottom:8px}
+.expd{font-size:.88rem;color:var(--text-dim);font-style:italic;line-height:1.6}
+
+/* BOOKING SYSTEM */
+.booking-sec{background:var(--dark)}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
+.room-card{background:var(--dark2);overflow:hidden;transition:all .4s}
+.room-card:hover{transform:translateY(-6px)}
+.rc-img{height:200px;overflow:hidden;position:relative;background:var(--dark3);display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(201,168,76,.2);font-size:.7rem;letter-spacing:2px;text-transform:uppercase;gap:8px}
+.rc-badge{position:absolute;top:0;right:0;background:var(--gold);color:var(--dark);padding:5px 14px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px}
+.rc-body{padding:20px}
+.rc-name{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--cream);margin-bottom:6px}
+.rc-desc{color:var(--text-light);font-size:.9rem;font-style:italic;line-height:1.65;margin-bottom:14px}
+.rc-feats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.rcf{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);border:1px solid rgba(201,168,76,.12);padding:4px 10px}
+.rc-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid rgba(201,168,76,.08)}
+.rc-price{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold)}
+.rc-price span{font-size:.72rem;font-family:'Crimson Pro',serif;color:var(--text-dim);display:block}
+.advance-note{font-size:.7rem;color:var(--gold-dim);margin-top:4px;font-style:italic}
+.bbtn{background:transparent;border:1px solid rgba(201,168,76,.4);color:var(--gold);padding:9px 20px;font-family:'Crimson Pro',serif;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;transition:all .3s}
+.bbtn:hover{background:var(--gold);color:var(--dark)}
+.cap-badge{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.15);padding:3px 10px;font-size:.65rem;letter-spacing:2px;color:var(--text-dim)}
+
+/* DELIVERY */
+.del-sec{background:var(--dark2)}
+.del-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.del-steps{list-style:none;margin-top:28px}
+.ds{display:flex;gap:18px;margin-bottom:24px;align-items:flex-start}
+.dsn{width:38px;height:38px;background:var(--gold);color:var(--dark);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;flex-shrink:0}
+.dst strong{color:var(--cream);font-size:1rem;display:block;margin-bottom:2px}
+.dst span{color:var(--text-dim);font-size:.88rem;font-style:italic}
+.del-box{background:var(--dark3);border:1px solid rgba(201,168,76,.15);padding:40px;text-align:center}
+.del-box h3{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--cream);margin-bottom:10px}
+.del-box p{color:var(--text-light);font-style:italic;margin-bottom:28px;line-height:1.7}
+.wa-btn{display:inline-flex;align-items:center;gap:10px;background:#128c7e;color:#fff;padding:14px 32px;text-decoration:none;font-family:'Crimson Pro',serif;font-size:1rem;letter-spacing:1px;transition:all .3s;width:100%;justify-content:center;margin-bottom:10px}
+.wa-btn:hover{background:#075e54;transform:translateY(-2px)}
+.call-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,168,76,.35);color:var(--gold);padding:12px 32px;text-decoration:none;font-family:'Crimson Pro',serif;font-size:1rem;transition:all .3s;width:100%;justify-content:center}
+.call-btn:hover{background:rgba(201,168,76,.08)}
+
+/* REVIEWS */
+.rev-sec{background:var(--dark2)}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px;margin-bottom:36px}
+.revc{background:var(--dark);padding:28px;transition:background .3s}
+.revc:hover{background:var(--dark3)}
+.rs{color:var(--gold);letter-spacing:3px;font-size:.88rem;margin-bottom:12px}
+.rt{font-style:italic;color:var(--text-light);line-height:1.75;font-size:.98rem;margin-bottom:14px}
+.ra{font-size:.73rem;letter-spacing:3px;text-transform:uppercase;color:var(--cream)}
+.rd2{font-size:.68rem;color:var(--text-dim);margin-top:3px}
+.rev-form{max-width:620px;margin:0 auto;background:var(--dark);padding:36px}
+.rev-form h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--cream);margin-bottom:5px}
+.rev-form p{color:var(--text-dim);font-style:italic;margin-bottom:22px}
+.star-row{display:flex;gap:10px;margin-bottom:20px;font-size:1.8rem}
+.star-row span{color:rgba(201,168,76,.2);transition:color .2s}
+.star-row span.on{color:var(--gold)}
+.fi{width:100%;background:var(--dark2);border:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.3);color:var(--cream);padding:11px 14px;font-family:'Crimson Pro',serif;font-size:.98rem;outline:none;transition:border .3s;margin-bottom:14px}
+.fi:focus{border-color:var(--gold)}
+.fi::placeholder{color:var(--text-dim)}
+
+/* CONTACT */
+.cont-sec{background:var(--dark2)}
+.cg{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+.ci{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start}
+.cic{width:42px;height:42px;border:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.cid strong{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px}
+.cid span,.cid a{color:var(--text-light);font-size:.98rem;text-decoration:none;line-height:1.6}
+.cid a:hover{color:var(--gold)}
+.map-f{height:100%;min-height:340px}
+.map-f iframe{width:100%;height:100%;min-height:340px;border:none;filter:saturate(.7) brightness(.85)}
+
+/* FLOATING WA */
+.float-wa{position:fixed;bottom:24px;right:24px;z-index:995;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:all .3s;text-decoration:none}
+.float-wa:hover{transform:scale(1.12);background:#1da851;box-shadow:0 6px 28px rgba(37,211,102,.55)}
+.float-wa svg{width:28px;height:28px}
+.float-wa-tooltip{position:absolute;right:66px;background:rgba(10,8,6,.9);color:var(--cream);padding:6px 12px;font-size:.75rem;letter-spacing:1px;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+.float-wa:hover .float-wa-tooltip{opacity:1}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid rgba(201,168,76,.1);padding:56px 5% 24px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.flogo{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--gold);letter-spacing:2px;margin-bottom:12px}
+.fdesc{color:var(--text-dim);font-size:.92rem;line-height:1.7;font-style:italic}
+.fc h4{font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.fc ul{list-style:none}.fc li{margin-bottom:9px}
+.fc a{color:var(--text-dim);text-decoration:none;font-size:.92rem;transition:color .3s}
+.fc a:hover{color:var(--gold)}
+.fb{border-top:1px solid rgba(201,168,76,.08);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fb p{color:var(--text-dim);font-size:.8rem}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--dark);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.ll{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:var(--gold);letter-spacing:6px;margin-bottom:18px;animation:pulse 1s infinite alternate}
+.lbw{width:200px;height:1px;background:rgba(201,168,76,.2)}
+.lb{height:1px;background:var(--gold);animation:load 1.8s ease forwards}
+@keyframes pulse{from{opacity:.4}to{opacity:1}}
+@keyframes load{from{width:0}to{width:100%}}
+
+/* MODALS */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9990;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.overlay.open{display:flex}
+.mbox{background:var(--dark2);border:1px solid rgba(201,168,76,.25);padding:40px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;position:relative}
+.mbox.wide{max-width:640px}
+.mbox h2{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold);margin-bottom:5px}
+.mbox .sub{color:var(--text-dim);font-style:italic;margin-bottom:28px;font-size:.92rem}
+.mclose{position:absolute;top:16px;right:18px;background:none;border:none;color:var(--text-dim);font-size:1.5rem;transition:color .3s}
+.mclose:hover{color:var(--gold)}
+.ml{display:block;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.mi{width:100%;background:var(--dark3);border:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.3);color:var(--cream);padding:11px 14px;font-family:'Crimson Pro',serif;font-size:.98rem;outline:none;transition:border .3s;margin-bottom:16px}
+.mi:focus{border-color:var(--gold)}
+.mi::placeholder{color:var(--text-dim)}
+/* Webkit calendar picker icon custom style */
+.mi[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(48%) sepia(79%) saturate(417%) hue-rotate(9deg) brightness(94%) contrast(92%);
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.mi[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+select.mi option{background:var(--dark2)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{color:#e06060;font-size:.8rem;margin:-10px 0 10px;font-style:italic;display:none}
+.err.show{display:block}
+.info-box{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);padding:14px;margin-bottom:18px;font-size:.88rem;color:var(--text-light)}
+.info-box strong{color:var(--gold)}
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.slot-btn{padding:9px 6px;font-family:'Crimson Pro',serif;font-size:.82rem;border:1px solid rgba(201,168,76,.2);background:transparent;color:var(--text-light);transition:all .3s;text-align:center}
+.slot-btn:hover:not(.taken):not(.selected){border-color:var(--gold);color:var(--gold)}
+.slot-btn.selected{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:600}
+.slot-btn.taken{background:rgba(160,32,32,.2);border-color:rgba(160,32,32,.3);color:rgba(200,189,160,.4);position:relative}
+.slot-btn.taken::after{content:'Booked';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:.55rem;color:rgba(224,96,96,.7);letter-spacing:1px}
+.step-indicator{display:flex;gap:0;margin-bottom:28px}
+.step-dot{flex:1;text-align:center;position:relative}
+.step-dot::before{content:'';position:absolute;top:13px;left:50%;width:100%;height:1px;background:rgba(201,168,76,.2)}
+.step-dot:last-child::before{display:none}
+.sdot{width:28px;height:28px;border-radius:50%;border:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;font-size:.75rem;margin:0 auto 6px;background:var(--dark3);position:relative;z-index:1;transition:all .3s}
+.step-dot.active .sdot{border-color:var(--gold);background:var(--gold);color:var(--dark);font-weight:700}
+.step-dot.done .sdot{border-color:var(--green);background:var(--green);color:#fff}
+.step-label{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim)}
+.booking-summary{background:var(--dark3);border:1px solid rgba(201,168,76,.15);padding:20px;margin-bottom:20px}
+.bs-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(201,168,76,.07);font-size:.92rem}
+.bs-row:last-child{border:none}
+.bs-row .label{color:var(--text-dim)}
+.bs-row .value{color:var(--cream);font-weight:400}
+.bs-row .value.gold{color:var(--gold)}
+.bid{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--gold);letter-spacing:4px;text-align:center;margin-bottom:14px}
+.qr-box{text-align:center;padding:20px;background:var(--dark3);border:1px solid rgba(201,168,76,.15);margin-bottom:18px}
+.qr-placeholder{width:140px;height:140px;margin:0 auto 10px;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#333;text-align:center;padding:10px;font-weight:600}
+.qr-upi{font-size:.82rem;color:var(--text-dim);font-style:italic}
+.success-screen{display:none;text-align:center;padding:20px 0}
+.success-screen .big-check{font-size:3.5rem;display:block;margin-bottom:14px}
+.success-screen h3{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);margin-bottom:8px}
+.success-screen p{color:var(--text-light);font-style:italic;line-height:1.7}
+.cancel-note{font-size:.78rem;color:var(--text-dim);font-style:italic;border-top:1px solid rgba(201,168,76,.1);padding-top:12px;margin-top:4px}
+.phone-err{color:#e06060;font-size:.78rem;display:none;margin:-10px 0 10px;font-style:italic}
+
+/* CART MODAL */
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(201,168,76,.08)}
+.ci-name{font-size:.98rem;color:var(--cream)}
+.ci-price{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.05rem}
+.ci-qty{display:flex;align-items:center;gap:10px}
+.qty-btn{width:26px;height:26px;border:1px solid rgba(201,168,76,.3);background:transparent;color:var(--gold);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.qty-btn:hover{background:var(--gold);color:var(--dark)}
+.cart-total{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid rgba(201,168,76,.15);margin-top:8px}
+.ct-label{font-size:1rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim)}
+.ct-val{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold)}
+.empty-cart{text-align:center;padding:32px 0;color:var(--text-dim);font-style:italic}
+
+/* ADMIN */
+.admin-btn{position:fixed;bottom:24px;left:24px;z-index:994;background:rgba(42,34,24,.9);border:1px solid rgba(201,168,76,.2);color:var(--text-dim);padding:8px 14px;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;font-family:'Crimson Pro',serif;transition:all .3s}
+.admin-btn:hover{color:var(--gold);border-color:var(--gold)}
+.admin-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:16px}
+.admin-table th{text-align:left;padding:8px 12px;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(201,168,76,.2)}
+.admin-table td{padding:10px 12px;border-bottom:1px solid rgba(201,168,76,.07);color:var(--text-light);vertical-align:middle}
+.status-badge{padding:3px 10px;font-size:.65rem;letter-spacing:1px;text-transform:uppercase;font-weight:600}
+.status-badge.confirmed{background:rgba(26,122,60,.25);color:#4caf50;border:1px solid rgba(76,175,80,.3)}
+.status-badge.pending{background:rgba(201,168,76,.15);color:var(--gold);border:1px solid rgba(201,168,76,.3)}
+.status-badge.cancelled{background:rgba(160,32,32,.2);color:#e06060;border:1px solid rgba(224,96,96,.3)}
+.toggle-status{background:transparent;border:1px solid rgba(201,168,76,.2);color:var(--text-dim);padding:4px 10px;font-size:.65rem;letter-spacing:1px;transition:all .3s}
+.toggle-status:hover{border-color:var(--gold);color:var(--gold)}
+.admin-pass{width:100%;background:var(--dark3);border:1px solid rgba(201,168,76,.2);color:var(--cream);padding:12px;font-family:'Crimson Pro',serif;font-size:1rem;outline:none;margin-bottom:16px}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.booking-grid{grid-template-columns:1fr 1fr}.exp-grid{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .nav-links,.nav-cta,.nav-hours{display:none}
+  .hamburger{display:flex}
+  .about-grid,.del-grid,.cg{grid-template-columns:1fr}
+  .booking-grid{grid-template-columns:1fr}
+  .sp-grid{grid-template-columns:1fr}
+  .sp-grid .spc:first-child{height:280px}
+  .g-slide{min-width:calc(100% - 3px)}
+  .exp-grid{grid-template-columns:1fr 1fr}
+  .fg{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .slot-grid{grid-template-columns:repeat(2,1fr)}
+  #cursor,#cursor-ring{display:none}
+  *{cursor:auto!important}
+  .hero-title{font-size:clamp(2.8rem,14vw,6rem)}
+  section{padding:56px 4%}
+  .mbox{padding:24px 18px;margin:8px;max-height:96vh}
+  .mbox.wide{max-width:100%}
+  .hero-btns{flex-direction:column;align-items:center}
+  .hero-btns .btn{width:100%;max-width:280px;justify-content:center}
+  .about-grid{gap:36px}
+  .astack{height:260px}
+  .aim.main{width:85%;height:220px}
+  .aim.accent{width:60%;height:140px}
+  .stats-row{grid-template-columns:repeat(3,1fr)}
+  .room-card{margin-bottom:2px}
+  .rc-img{height:160px}
+  .rc-footer{flex-direction:column;align-items:flex-start;gap:10px}
+  .bbtn{width:100%;text-align:center}
+  .mhr{flex-direction:column;align-items:flex-start}
+  .tabs{width:100%;overflow-x:auto;padding-bottom:4px}
+  .tab{white-space:nowrap;font-size:.72rem;padding:6px 14px}
+  .menu-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .del-grid{gap:36px}
+  .del-box{padding:24px 18px}
+  .wa-btn,.call-btn{padding:12px 20px}
+  .rev-grid{grid-template-columns:1fr}
+  .rev-form{padding:24px 18px}
+  .cg{gap:32px}
+  .map-f{min-height:240px}
+  .map-f iframe{min-height:240px}
+  footer{padding:40px 4% 20px}
+  .fg{gap:28px}
+  .fb{flex-direction:column;text-align:center;gap:6px}
+  .exp-grid{grid-template-columns:1fr 1fr}
+  .expc{padding:24px 16px}
+  .booking-summary{padding:14px}
+  .step-label{font-size:.55rem}
+  .sdot{width:24px;height:24px;font-size:.68rem}
+  .qr-box{padding:16px}
+  .qr-placeholder{width:160px;height:160px}
+  .slot-btn{font-size:.78rem;padding:8px 4px}
+  .admin-table{font-size:.78rem}
+  .admin-table th,.admin-table td{padding:7px 8px}
+  .hero-scroll{display:none}
+  .float-wa{bottom:16px;right:16px;width:50px;height:50px}
+  .cart-bubble{bottom:76px;right:16px;width:48px;height:48px}
+  .admin-btn{bottom:16px;left:16px;font-size:.6rem;padding:6px 10px}
+  .offer-banner{font-size:.7rem;padding:7px 4%;flex-wrap:wrap;gap:8px}
+  .hero-eyebrow{font-size:.65rem;letter-spacing:4px}
+  .hero-sub{font-size:.95rem}
+  .ey{font-size:.63rem;letter-spacing:4px}
+  .st{font-size:clamp(1.6rem,5vw,2.4rem)}
+  .nav-inner{padding:0 4%}
+}
+@media(max-width:400px){
+  .slot-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-title{font-size:clamp(2.4rem,16vw,4rem)}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .exp-grid{grid-template-columns:1fr}
+  .menu-grid{grid-template-columns:1fr}
+  .step-indicator{gap:0}
+}
+</style>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+<div id="loader"><div class="ll">JAIL</div><div class="lbw"><div class="lb"></div></div></div>
+<div id="cursor"></div><div id="cursor-ring"></div>
+
+<!-- OFFER BANNER -->
+<div class="offer-banner" id="offerBanner">
+  &#127881; Special Offer: Room booking par 10% off — Use code JAIL10 &nbsp;
+  <button class="ob-close" onclick="document.getElementById('offerBanner').style.display='none';adjustNavbarPosition();">&#215;</button>
+</div>
+
+<!-- NAV -->
+<nav id="navbar" class="with-banner">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo-wrap">
+      <img src="images/image_01.jpg" alt="Logo" class="nav-logo-img">
+      <div class="nav-brand">Vishal The Jail Restro<small>Restaurant &amp; Cafe &middot; Ballia</small></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li><li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li><li><a href="#rooms">Rooms</a></li>
+      <li><a href="#delivery">Delivery</a></li><li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:16px">
+      <div class="nav-hours"><span class="hours-dot"></span> Open: 10AM&ndash;9PM</div>
+      <a href="#" class="nav-cta" onclick="openBooking();return false;">Book Room</a>
+    </div>
+    <div class="hamburger" id="ham" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a><a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a><a href="#rooms" onclick="closeMobile()">Rooms</a>
+  <a href="#delivery" onclick="closeMobile()">Home Delivery</a><a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#" onclick="openBooking();closeMobile();return false;" style="color:var(--gold);font-weight:600">&#128197; Book a Room</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-slider" id="heroSlider">
+    <div class="hero-slide active"><img src="images/image_02.jpg" alt="Interior"></div>
+    <div class="hero-slide"><img src="images/image_03.jpg" alt="Food Spread"></div>
+    <div class="hero-slide"><img src="images/image_04.jpg" alt="Starters"></div>
+    <div class="hero-slide"><img src="images/image_05.jpg" alt="Bar"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Amritpali &middot; Ballia &middot; U.P.</div>
+    <h1 class="hero-title">VISHAL<br><span class="gold">THE JAIL</span></h1>
+    <p class="hero-sub">Restaurant &amp; Cafe &mdash; Where every meal is an escape</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-solid">Explore Menu</a>
+      <a href="#" class="btn btn-ghost" onclick="openBooking();return false;">&#128197; Book a Room</a>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots">
+    <div class="hero-dot active" onclick="goHero(0)"></div>
+    <div class="hero-dot" onclick="goHero(1)"></div>
+    <div class="hero-dot" onclick="goHero(2)"></div>
+    <div class="hero-dot" onclick="goHero(3)"></div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>SCROLL</div>
+</section>
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="ey">Our Story</div><h2 class="st">A Dining Experience Unlike Any Other</h2><div class="sl"></div>
+      <p>Step into <strong>Vishal The Jail Restro</strong> &mdash; Ballia&apos;s most unique dining destination. Inspired by the raw aesthetic of captivity, we&apos;ve crafted a space where bold flavours meet unforgettable ambience.</p>
+      <p>From handcrafted mocktails glowing in electric blue to sizzling starters that demand attention, <strong>every dish here tells a story.</strong></p>
+      <p>Tucked near the Railway Crossing in Amritpali, we are <strong>Ballia&apos;s best-kept secret</strong> &mdash; until now.</p>
+      <div class="stats-row">
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Private Rooms</span></div>
+        <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Menu Items</span></div>
+        <div class="stat"><span class="stat-num">&#9733;4.8</span><span class="stat-label">Avg Rating</span></div>
+      </div>
+    </div>
+    <div class="astack reveal">
+      <img class="aim main" src="images/image_02.jpg" alt="Ambience">
+      <img class="aim accent" src="images/image_06.jpg" alt="Menu Card">
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="mhr reveal">
+    <div><div class="ey">What We Serve</div><h2 class="st">Our Menu</h2><div class="sl"></div></div>
+    <div class="tabs" id="menuTabs"></div>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <p style="text-align:center;color:var(--text-dim);font-style:italic;margin-top:24px;font-size:.88rem">&#42; Real prices update honge jab menu card photos add honge.</p>
+</section>
+<div class="divider"></div>
+
+<!-- GALLERY -->
+<section class="gallery-sec" id="gallery">
+  <div class="reveal"><div class="ey">Our World</div><h2 class="st">Gallery</h2><div class="sl"></div></div>
+  <div class="g-wrap">
+    <div class="g-track" id="gTrack">
+      <div class="g-slide"><img src="images/image_02.jpg" alt="Blue Mocktails" loading="lazy"><div class="slabel">Signature Mocktails</div></div>
+      <div class="g-slide"><img src="images/image_03.jpg" alt="Dining" loading="lazy"><div class="slabel">Fine Dining</div></div>
+      <div class="g-slide"><img src="images/image_04.jpg" alt="Starters" loading="lazy"><div class="slabel">Crispy Starters</div></div>
+      <div class="g-slide"><img src="images/image_07.jpg" alt="Orange Mocktails" loading="lazy"><div class="slabel">Fresh Mocktails</div></div>
+      <div class="g-slide"><img src="images/image_08.jpg" alt="Freakshake" loading="lazy"><div class="slabel">Loaded Freakshake</div></div>
+      <div class="g-slide"><img src="images/image_09.jpg" alt="KitKat Shake" loading="lazy"><div class="slabel">KitKat Specials</div></div>
+      <div class="g-slide"><img src="images/image_05.jpg" alt="Bar" loading="lazy"><div class="slabel">The Bar</div></div>
+      <div class="g-slide"><img src="images/image_06.jpg" alt="Oreo Shake" loading="lazy"><div class="slabel">Oreo Shake</div></div>
+    </div>
+  </div>
+  <div class="gctrl"><button class="gbtn" onclick="moveG(-1)">&#8592;</button><div class="gdots" id="gDots"></div><button class="gbtn" onclick="moveG(1)">&#8594;</button></div>
+</section>
+<div class="divider"></div>
+
+<!-- SPECIALS -->
+<section style="background:var(--dark);padding:80px 5%" id="specials">
+  <div class="reveal" style="margin-bottom:36px"><div class="ey">Must Try</div><h2 class="st">Chef&apos;s Specials</h2><div class="sl"></div></div>
+  <div class="sp-grid">
+    <div class="spc"><img src="images/image_08.jpg" alt="Freakshake"><div class="sov"><span class="stag">Fan Favourite</span><div class="sname">Loaded Freakshake</div><div class="sdesc">Over-the-top milkshake with sprinkles, chocolate bars &amp; whipped cream</div></div></div>
+    <div class="spc"><img src="images/image_04.jpg" alt="Starters"><div class="sov"><span class="stag">House Special</span><div class="sname">Crispy Chicken Bites</div><div class="sdesc">Golden fried with curry leaves &amp; signature dipping sauces</div></div></div>
+    <div class="spc"><img src="images/image_09.jpg" alt="KitKat"><div class="sov"><span class="stag">New Launch</span><div class="sname">KitKat Mason Shake</div><div class="sdesc">Creamy mason jar shake with KitKat bars &amp; chocolate drizzle</div></div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section class="exp-sec" id="experience">
+  <div class="reveal" style="text-align:center;margin-bottom:52px"><div class="ey">Why Choose Us</div><h2 class="st">The Jail Experience</h2></div>
+  <div class="exp-grid reveal">
+    <div class="expc"><span class="expi">&#127859;</span><div class="expt">Unique Ambience</div><div class="expd">Jail-themed decor unlike any restaurant in Ballia.</div></div>
+    <div class="expc"><span class="expi">&#127865;</span><div class="expt">Craft Mocktails</div><div class="expd">Blue Lagoon to Orange Spritz &mdash; all Insta-worthy.</div></div>
+    <div class="expc"><span class="expi">&#127968;</span><div class="expt">Private Rooms</div><div class="expd">3 private rooms for couples, families &amp; groups.</div></div>
+    <div class="expc"><span class="expi">&#128757;</span><div class="expt">Home Delivery</div><div class="expd">Hot food delivered to Amritpali &amp; nearby areas.</div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ROOMS / BOOKING -->
+<section class="booking-sec" id="rooms">
+  <div class="reveal"><div class="ey">Stay With Us</div><h2 class="st">Private Rooms &amp; Booking</h2><div class="sl"></div></div>
+  <div class="booking-grid reveal">
+    <div class="room-card"><div class="rc-img"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M2 11h20"/></svg>Room Photo Soon</div><div class="rc-badge">&#8377;500</div><div class="rc-body"><div class="rc-name">Sofa Suite</div><div class="rc-desc">Plush sofa seating in a cozy private space.</div><div class="rc-feats"><span class="rcf">Sofa</span><span class="rcf">AC</span><span class="rcf">Private</span><span class="rcf">2.5 Hrs</span></div><div style="margin-bottom:10px"><span class="cap-badge">&#128101; Max 4 Persons</span></div><div class="rc-footer"><div class="rc-price">&#8377;500<span>per 2.5 hrs</span><div class="advance-note">Advance: &#8377;99</div></div><button class="bbtn" onclick="openBooking('sofa')">Book Now</button></div></div></div>
+    <div class="room-card"><div class="rc-img"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M2 11h20"/></svg>Room Photo Soon</div><div class="rc-badge">&#8377;500</div><div class="rc-body"><div class="rc-name">Comfort Room</div><div class="rc-desc">A bed room offering a private retreat.</div><div class="rc-feats"><span class="rcf">Bed</span><span class="rcf">AC</span><span class="rcf">Private</span><span class="rcf">2.5 Hrs</span></div><div style="margin-bottom:10px"><span class="cap-badge">&#128101; Max 2 Persons</span></div><div class="rc-footer"><div class="rc-price">&#8377;500<span>per 2.5 hrs</span><div class="advance-note">Advance: &#8377;99</div></div><button class="bbtn" onclick="openBooking('comfort')">Book Now</button></div></div></div>
+    <div class="room-card"><div class="rc-img"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M2 11h20"/></svg>Room Photo Soon</div><div class="rc-badge">&#8377;1000</div><div class="rc-body"><div class="rc-name">Premium Room</div><div class="rc-desc">Our finest private space. Premium all the way.</div><div class="rc-feats"><span class="rcf">Premium</span><span class="rcf">AC</span><span class="rcf">Private</span><span class="rcf">2.5 Hrs</span></div><div style="margin-bottom:10px"><span class="cap-badge">&#128101; Max 4 Persons</span></div><div class="rc-footer"><div class="rc-price">&#8377;1000<span>per 2.5 hrs</span><div class="advance-note">Advance: &#8377;199</div></div><button class="bbtn" onclick="openBooking('premium')">Book Now</button></div></div></div>
+  </div>
+
+  <!-- PUBLIC BOOKED SLOTS DISPLAY -->
+  <div style="margin-top:48px" class="reveal">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+      <div class="ey" style="margin:0">Live Availability</div>
+      <div style="flex:1;height:1px;background:linear-gradient(to right,rgba(201,168,76,.3),transparent)"></div>
+      <span style="font-size:.65rem;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase">Real-time</span>
+    </div>
+    <div style="background:var(--dark2);border:1px solid rgba(201,168,76,.12);padding:24px 28px;max-width:700px">
+      <div style="font-size:.72rem;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;margin-bottom:14px">&#128274; Currently Booked Slots</div>
+      <div id="publicBookedSlots">
+        <p style="color:var(--text-dim);font-style:italic;text-align:center;padding:16px 0">Loading...</p>
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(201,168,76,.08);font-size:.75rem;color:var(--text-dim);font-style:italic">
+        &#9432; Yeh slots real-time update hote hain. Green slots available hain.
+      </div>
+    </div>
+  </div>
+
+  <!-- PUBLIC STATUS CHECK SECTION -->
+  <div style="margin-top:32px" class="reveal">
+    <div style="background:var(--dark2);border:1px solid rgba(201,168,76,.12);padding:24px 28px;max-width:700px">
+      <div style="font-size:.72rem;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;margin-bottom:14px">🔍 Check Booking Status</div>
+      <div style="display:flex;gap:12px;margin-bottom:14px">
+        <input class="mi" id="statusCheckId" placeholder="Enter Booking ID (e.g. #JAIL1234)" style="margin-bottom:0;flex:2">
+        <button class="btn btn-solid btn-sm" onclick="checkStatusPublic()" style="flex:1;padding:11px">Check Status</button>
+      </div>
+      <div id="statusCheckResult" style="display:none;background:var(--dark3);border:1px solid rgba(201,168,76,.15);padding:16px;margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATUS NOTIFICATION MODAL -->
+<div class="overlay" id="statusNotifyOverlay">
+<div class="mbox" style="max-width:400px; text-align:center">
+  <button class="mclose" onclick="closeOverlay('statusNotifyOverlay')">&#215;</button>
+  <div id="statusNotifyContent"></div>
+</div>
+</div>
+<div class="divider"></div>
+
+<!-- DELIVERY -->
+<section class="del-sec" id="delivery">
+  <div class="del-grid">
+    <div class="reveal"><div class="ey">Order Online</div><h2 class="st">Home Delivery</h2><div class="sl"></div>
+      <p style="color:var(--text-light);font-size:1.1rem;line-height:1.8">Ab The Jail ka zaika ghar baithe enjoy karo. <strong style="color:var(--gold)">Hot &amp; fresh food</strong> Amritpali aur nearby areas mein deliver karte hain.</p>
+      <ul class="del-steps">
+        <li class="ds"><div class="dsn">1</div><div class="dst"><strong>Menu mein add karo</strong><span>Apne favourite items cart mein daalo</span></div></li>
+        <li class="ds"><div class="dsn">2</div><div class="dst"><strong>Order Form bharo</strong><span>Naam, address aur phone dena hoga</span></div></li>
+        <li class="ds"><div class="dsn">3</div><div class="dst"><strong>WhatsApp par confirm</strong><span>Order automatically WhatsApp par jaayega</span></div></li>
+      </ul>
+      <button class="btn btn-solid btn-sm" onclick="openCart()" style="margin-top:8px">&#128722; View Cart &amp; Order</button>
+    </div>
+    <div class="del-box reveal">
+      <h3>Direct Order Karo</h3>
+      <p>Cart se order karo ya directly call/WhatsApp karo &mdash; no extra charges!</p>
+      <a href="https://wa.me/919170912964" class="wa-btn" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp Order</a>
+      <a href="tel:+919170912964" class="call-btn">&#128222; Call to Order</a>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- REVIEWS -->
+<section class="rev-sec" id="reviews">
+  <div class="reveal"><div class="ey">Customer Love</div><h2 class="st">Reviews</h2><div class="sl"></div></div>
+  <div class="rev-grid reveal" id="revGrid"></div>
+  <div class="rev-form reveal">
+    <h3>Leave a Review</h3><p>Aapka experience kaisa raha?</p>
+    <div class="star-row" id="starRow"><span onclick="setStar(1)">&#9733;</span><span onclick="setStar(2)">&#9733;</span><span onclick="setStar(3)">&#9733;</span><span onclick="setStar(4)">&#9733;</span><span onclick="setStar(5)">&#9733;</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><input class="fi" id="rName" placeholder="Aapka naam" style="margin-bottom:0"><input class="fi" id="rCity" placeholder="Shehar" style="margin-bottom:0"></div>
+    <textarea class="fi" id="rText" rows="3" placeholder="Aapka review..." style="margin-top:14px;resize:none"></textarea>
+    <button class="btn btn-solid" onclick="submitRev()" style="width:100%;padding:13px;margin-top:4px">Submit Review</button>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section class="cont-sec" id="contact">
+  <div class="reveal"><div class="ey">Find Us</div><h2 class="st">Contact &amp; Location</h2><div class="sl"></div></div>
+  <div class="cg">
+    <div class="reveal">
+      <div class="ci"><div class="cic">&#128205;</div><div class="cid"><strong>Address</strong><span>Amritpali, Near Railway Crossing<br>Ballia &mdash; 277001, U.P.</span></div></div>
+      <div class="ci"><div class="cic">&#128222;</div><div class="cid"><strong>Phone</strong><a href="tel:+919170912964">+91 91709 12964</a></div></div>
+      <div class="ci"><div class="cic">&#128172;</div><div class="cid"><strong>WhatsApp</strong><a href="https://wa.me/919170912964" target="_blank">+91 91709 12964</a></div></div>
+      <div class="ci"><div class="cic">&#128336;</div><div class="cid"><strong>Opening Hours</strong><span>Monday &ndash; Sunday: 10:00 AM &ndash; 9:00 PM</span></div></div>
+      <a href="https://www.google.com/maps/place/Vishal+the+jail/@25.7631547,84.1696767,16z" target="_blank" class="btn btn-solid btn-sm" style="margin-top:14px;display:inline-flex">Get Directions &#8594;</a>
+    </div>
+    <div class="map-f reveal"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3604!2d84.1680245!3d25.7640002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399265315eddc34f%3A0xb773a2cd87a95e89!2sVishal%20the%20jail!5e0!3m2!1sen!2sin!4v1" allowfullscreen loading="lazy"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fg">
+    <div><div class="flogo">&#9939; VISHAL THE JAIL RESTRO</div><p class="fdesc">Ballia&apos;s most unique dining destination. Bold flavours, captivating ambience, memories that last.</p></div>
+    <div class="fc"><h4>Navigate</h4><ul><li><a href="#about">About</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#rooms">Rooms</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="fc"><h4>Services</h4><ul><li><a href="#rooms">Room Booking</a></li><li><a href="#delivery">Home Delivery</a></li><li><a href="#reviews">Write Review</a></li></ul></div>
+    <div class="fc"><h4>Reach Us</h4><ul><li><a href="tel:+919170912964">&#128222; Call Us</a></li><li><a href="https://wa.me/919170912964" target="_blank">&#128172; WhatsApp</a></li><li><a href="#contact">&#128205; Directions</a></li></ul></div>
+  </div>
+  <div class="fb"><p>&copy; 2025 Vishal The Jail Restro &middot; Amritpali, Ballia, U.P. 277001</p><p style="color:var(--text-dim)">Open 10AM &ndash; 9PM Daily</p></div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/919170912964" class="float-wa" target="_blank">
+  <div class="float-wa-tooltip">Order on WhatsApp</div>
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- CART BUBBLE -->
+<div class="cart-bubble" id="cartBubble" onclick="openCart()">&#128722;<div class="cart-count" id="cartCount">0</div></div>
+
+<!-- ADMIN BUTTON -->
+<button class="admin-btn" onclick="openAdmin()">&#9881; Admin</button>
+
+<!-- ===== BOOKING MODAL ===== -->
+<div class="overlay" id="bookingOverlay">
+<div class="mbox wide">
+  <button class="mclose" onclick="closeOverlay('bookingOverlay')">&#215;</button>
+  <h2>Book a Room</h2>
+  <p class="sub" id="bSub">Aapki booking 3 steps mein complete hogi</p>
+  <div class="step-indicator" id="stepIndicator">
+    <div class="step-dot active" id="sdot1"><div class="sdot">1</div><div class="step-label">Details</div></div>
+    <div class="step-dot" id="sdot2"><div class="sdot">2</div><div class="step-label">Slot</div></div>
+    <div class="step-dot" id="sdot3"><div class="sdot">3</div><div class="step-label">Summary</div></div>
+    <div class="step-dot" id="sdot4"><div class="sdot">4</div><div class="step-label">Payment</div></div>
+  </div>
+
+  <!-- STEP 1: DETAILS -->
+  <div id="bStep1">
+    <label class="ml">Room Type</label>
+    <select class="mi" id="bRoom">
+      <option value="sofa">Sofa Suite &mdash; &#8377;500 / 2.5 hrs (Advance &#8377;99)</option>
+      <option value="comfort">Comfort Room (Bed) &mdash; &#8377;500 / 2.5 hrs (Advance &#8377;99)</option>
+      <option value="premium">Premium Room &mdash; &#8377;1000 / 2.5 hrs (Advance &#8377;199)</option>
+    </select>
+    <div class="two-col">
+      <div><label class="ml">Aapka Naam</label><input class="mi" id="bName" placeholder="Full Name"></div>
+      <div><label class="ml">Phone Number</label><input class="mi" id="bPhone" type="tel" placeholder="+91 XXXXXXXXXX" maxlength="13"><div class="phone-err" id="phoneErr">Valid 10-digit Indian number daalein</div></div>
+    </div>
+    <div class="two-col">
+      <div><label class="ml">Booking Date</label><input class="mi" id="bDate" type="date"></div>
+      <div><label class="ml">Persons</label><select class="mi" id="bPersons"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    </div>
+    <div class="info-box">&#128336; <strong>Timings:</strong> 10:00 AM &ndash; 9:00 PM &nbsp;|&nbsp; <strong>Duration:</strong> 2.5 hrs per booking &nbsp;|&nbsp; <strong>Buffer:</strong> 15 min between slots</div>
+    <div id="returnMsg" style="display:none;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:10px 14px;margin-bottom:14px;font-size:.88rem;color:var(--gold)">&#128075; Welcome back! Aapka naam humne pehchaan liya!</div>
+    <button class="btn btn-solid" onclick="bNext1()" style="width:100%;padding:13px">Next: Choose Time Slot &#8594;</button>
+  </div>
+
+  <!-- STEP 2: SLOT PICKER (CLOCK + FIXED SLOTS) -->
+  <div id="bStep2" style="display:none">
+    <div class="info-box" id="slotInfo">Time choose karo — <strong id="slotDateDisplay"></strong> &mdash; <span id="slotRoomDisplay"></span></div>
+ 
+    <!-- CLOCK PICKER UI -->
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:.62rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px">&#9200; Clock se Time Choose Karo</div>
+      <div id="clockFace" style="width:180px;height:180px;border-radius:50%;border:2px solid rgba(201,168,76,0.3);margin:0 auto;position:relative;background:var(--dark3);cursor:pointer;user-select:none">
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:8px;height:8px;background:var(--gold);border-radius:50%;z-index:3"></div>
+        <div id="clockHourHand" style="position:absolute;bottom:50%;left:50%;width:2px;height:52px;background:var(--gold);transform-origin:bottom center;transform:translateX(-50%) rotate(0deg);border-radius:2px;transition:transform 0.2s;z-index:2"></div>
+        <div id="clockMinHand" style="position:absolute;bottom:50%;left:50%;width:1px;height:68px;background:rgba(201,168,76,0.6);transform-origin:bottom center;transform:translateX(-50%) rotate(0deg);border-radius:1px;transition:transform 0.2s;z-index:2"></div>
+        <!-- Hour markers -->
+        <div style="position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">12</div>
+        <div style="position:absolute;top:14%;left:72%;font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">1</div>
+        <div style="position:absolute;top:36%;left:82%;font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">2</div>
+        <div style="position:absolute;top:50%;right:4px;transform:translateY(-50%);font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">3</div>
+        <div style="position:absolute;bottom:36%;right:6px;font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">4</div>
+        <div style="position:absolute;bottom:14%;left:72%;font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">5</div>
+        <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">6</div>
+        <div style="position:absolute;bottom:14%;left:20%;font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">7</div>
+        <div style="position:absolute;bottom:36%;left:6px;font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">8</div>
+        <div style="position:absolute;top:50%;left:4px;transform:translateY(-50%);font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">9</div>
+        <div style="position:absolute;top:36%;left:6px;font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">10</div>
+        <div style="position:absolute;top:14%;left:20%;font-size:.55rem;color:var(--gold);font-family:'Bebas Neue',sans-serif">11</div>
+      </div>
+      <!-- AM/PM + Digital display -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px">
+        <div id="clockDisplay" style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);letter-spacing:4px;min-width:110px">10:00</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <button id="amBtn" onclick="setAmPm('AM')" style="background:var(--gold);color:var(--dark);border:none;padding:3px 10px;font-size:.65rem;letter-spacing:2px;font-family:'Crimson Pro',serif;font-weight:700">AM</button>
+          <button id="pmBtn" onclick="setAmPm('PM')" style="background:transparent;border:1px solid rgba(201,168,76,0.3);color:var(--text-dim);padding:3px 10px;font-size:.65rem;letter-spacing:2px;font-family:'Crimson Pro',serif">PM</button>
+        </div>
+      </div>
+      <!-- Manual type input -->
+      <div style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px">
+        <span style="font-size:.62rem;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase">Ya type karo:</span>
+        <input id="manualTimeInput" type="time" style="background:var(--dark3);border:1px solid rgba(201,168,76,0.25);border-bottom:1px solid rgba(201,168,76,0.5);color:var(--gold);padding:5px 10px;font-family:'Crimson Pro',serif;font-size:.95rem;outline:none;width:110px;letter-spacing:2px" oninput="onManualTimeInput(this.value)">
+      </div>
+      <div id="clockTimeErr" style="display:none;color:#e06060;font-size:.75rem;font-style:italic;margin-top:6px;text-align:center"></div>
+      <div id="clockSelectedTime" style="margin-top:10px;font-size:.78rem;color:var(--text-dim);font-style:italic;min-height:18px"></div>
+    </div>
+ 
+    <div style="height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,0.2),transparent);margin:4px 0 18px"></div>
+ 
+    <!-- FIXED SLOTS -->
+    <div style="font-size:.62rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:10px">&#128197; Ya Fixed Slot Choose Karo</div>
+    <div class="slot-grid" id="slotGrid"></div>
+    <div class="err" id="slotErr">Koi time ya slot select karo</div>
+    <div style="display:flex;gap:12px;margin-top:8px">
+      <button class="btn btn-ghost btn-sm" onclick="bBack(1)" style="flex:1">&#8592; Back</button>
+      <button class="btn btn-solid btn-sm" onclick="bNext2()" style="flex:2">Next: Review Booking &#8594;</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: SUMMARY -->
+  <div id="bStep3" style="display:none">
+    <div class="bid" id="bBookingId"></div>
+    <div class="booking-summary" id="bSummary"></div>
+    
+    <!-- Payment Selector -->
+    <label class="ml">Payment Method Select Karo</label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
+      <button id="payAdvanceBtn" class="slot-btn selected" onclick="selectPaymentMethod('advance')" style="padding:12px;font-size:.9rem;font-weight:600">
+        Advance Payment<br><span style="font-size:.75rem;font-weight:normal" id="payAdvanceAmountText">₹99</span>
+      </button>
+      <button id="payFullBtn" class="slot-btn" onclick="selectPaymentMethod('full')" style="padding:12px;font-size:.9rem;font-weight:600">
+        Full Payment<br><span style="font-size:.75rem;font-weight:normal" id="payFullAmountText">₹500</span>
+      </button>
+    </div>
+
+    <!-- Hinglish note for advance payment grace period -->
+    <div id="advancePaymentNote" class="info-box" style="border-color:var(--gold-dim);background:rgba(201,168,76,0.03);margin-top:10px">
+      ⚠️ <strong>Note:</strong> Aapki booking advance payment ke saath confirm hui hai. Slot start hone ke 30 min ke andar restaurant mein remaining payment karna zaroori hai — warna booking automatically cancel ho jayegi aur slot doosre ke liye open ho jaiga.
+    </div>
+
+    <div class="cancel-note">&#9432; Cancellation Policy: Booking start se 3 ghante pehle cancel karoge tabhi refund milega.</div>
+    <div style="display:flex;gap:12px;margin-top:16px">
+      <button class="btn btn-ghost btn-sm" onclick="bBack(2)" style="flex:1">&#8592; Back</button>
+      <button class="btn btn-solid btn-sm" onclick="bNext3()" style="flex:2">Confirm &amp; Pay &#8594;</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: PAYMENT -->
+  <div id="bStep4" style="display:none">
+    <div class="qr-box">
+      <div style="text-align:center;margin-bottom:12px">
+        <img id="qrImage" src="images/qr_code.png" alt="UPI QR Code" style="width:180px;height:180px;object-fit:contain;background:#fff;padding:8px;border-radius:6px;display:block;margin:0 auto 10px" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='flex'">
+        <div id="qrFallback" style="display:none;width:180px;height:180px;margin:0 auto 10px;background:#fff;border-radius:6px;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:16px">
+          <span style="font-size:2.5rem">&#128247;</span>
+          <span style="font-size:.72rem;color:#333;text-align:center;font-weight:600">Scan to Pay<br>UPI QR</span>
+        </div>
+      </div>
+      <div class="qr-upi">UPI ID: <strong style="color:var(--gold)" id="upiIdDisplay">vishalrestro@upi</strong></div>
+      <div style="font-size:.88rem;color:var(--text-light);margin-top:8px">Advance amount: <strong id="advAmount" style="color:var(--gold)"></strong></div>
+    </div>
+    <div class="info-box">&#9432; Payment screenshot WhatsApp par bhejo: <strong>+91 91709 12964</strong><br><small>Booking ID mention karna na bhulen</small></div>
+    <div style="display:flex;gap:12px">
+      <button class="btn btn-ghost btn-sm" onclick="bBack(3)" style="flex:1">&#8592; Back</button>
+      <button class="btn btn-solid btn-sm" onclick="bComplete()" style="flex:2">&#9989; Done &mdash; Send on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="bSuccess">
+    <span class="big-check">&#127881;</span>
+    <h3>Booking Confirmed!</h3>
+    <p id="bSuccessMsg"></p>
+    <div style="margin-top:20px;font-size:.88rem;color:var(--text-dim)">WhatsApp par confirmation message bheja ja raha hai.</div>
+  </div>
+</div>
+</div>
+
+<!-- ===== CART / ORDER MODAL ===== -->
+<div class="overlay" id="cartOverlay">
+<div class="mbox wide">
+  <button class="mclose" onclick="closeOverlay('cartOverlay')">&#215;</button>
+  <div id="cartView">
+    <h2>&#128722; Your Cart</h2>
+    <p class="sub">Items review karo phir order place karo</p>
+    <div id="cartItems"></div>
+    <div class="cart-total"><span class="ct-label">Total</span><span class="ct-val" id="cartTotalEl">&#8377;0</span></div>
+    <button class="btn btn-solid" onclick="goToOrderForm()" style="width:100%;padding:13px;margin-top:16px">Proceed to Order &#8594;</button>
+  </div>
+  <div id="orderFormView" style="display:none">
+    <h2>&#128230; Delivery Details</h2>
+    <p class="sub">Apna address daalein</p>
+    <div class="two-col">
+      <div><label class="ml">Naam</label><input class="mi" id="oName" placeholder="Full Name"></div>
+      <div><label class="ml">Phone</label><input class="mi" id="oPhone" type="tel" placeholder="+91 XXXXXXXXXX" maxlength="13"><div class="phone-err" id="oPhoneErr">Valid 10-digit number daalein</div></div>
+    </div>
+    <label class="ml">Delivery Address</label>
+    <textarea class="mi" id="oAddr" rows="2" placeholder="Ghar ka address, area..." style="resize:none"></textarea>
+    <label class="ml">Special Instructions (Optional)</label>
+    <input class="mi" id="oNote" placeholder="Koi special request...">
+    <div style="display:flex;gap:12px;margin-top:4px">
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('cartView').style.display='block';document.getElementById('orderFormView').style.display='none'" style="flex:1">&#8592; Cart</button>
+      <button class="btn btn-solid btn-sm" onclick="placeOrder()" style="flex:2">&#128172; Order via WhatsApp</button>
+    </div>
+  </div>
+  <div id="orderSuccess" style="display:none;text-align:center;padding:24px 0">
+    <span style="font-size:3rem;display:block;margin-bottom:14px">&#127881;</span>
+    <h3 style="font-family:'Playfair Display',serif;color:var(--gold);margin-bottom:8px">Order Placed!</h3>
+    <p style="color:var(--text-light);font-style:italic">Aapka order WhatsApp par bhej diya gaya. Hum jaldi confirm karenge!</p>
+  </div>
+</div>
+</div>
+
+<!-- ===== ADMIN MODAL ===== -->
+<div class="overlay" id="adminOverlay">
+<div class="mbox wide">
+  <button class="mclose" onclick="closeOverlay('adminOverlay')">&#215;</button>
+  <div id="adminLogin">
+    <h2>&#9881; Admin Login</h2>
+    <p class="sub">Password enter karo</p>
+    <input class="admin-pass" id="adminPassInput" type="password" placeholder="Password..." onkeydown="if(event.key==='Enter')checkAdminPass()">
+    <div class="err" id="adminErr">Wrong password!</div>
+    <button class="btn btn-solid" onclick="checkAdminPass()" style="width:100%;padding:12px">Login</button>
+  </div>
+  <div id="adminDash" style="display:none">
+    <h2>&#9881; Admin Dashboard</h2>
+    <p class="sub" style="margin-bottom:20px">All bookings manage karo</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+      <div style="font-size:.8rem;color:var(--text-dim)">Total Bookings: <strong style="color:var(--gold)" id="totalBookings">0</strong></div>
+      <button class="btn btn-sm" style="border:1px solid rgba(201,168,76,.3);color:var(--gold);background:transparent;padding:6px 14px;font-size:.72rem;letter-spacing:1px" onclick="clearAllBookings()">Clear All</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="admin-table" id="adminTable">
+        <thead><tr><th>Booking ID</th><th>Name</th><th>Room</th><th>Date</th><th>Slot</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="adminBody"></tbody>
+      </table>
+    </div>
+    <div id="noBookings" style="text-align:center;padding:32px;color:var(--text-dim);font-style:italic">Abhi koi booking nahi hai.</div>
+  </div>
+</div>
+</div>
+
+<script>
+// ===== FIREBASE CONFIG =====
+// IMPORTANT: Apna Firebase config yahan paste karo
+// Firebase Console > Project Settings > Your Apps > Web App
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+let db = null;
+let firebaseReady = false;
+
+function initFirebase() {
+  // Firebase not configured — using localStorage for bookings
+  // Jab Firebase setup karoge tab yahan credentials daalna
+  firebaseReady = false;
+  console.log('Using localStorage for bookings (Firebase not configured)');
+}
+
+// Real-time listener - jab bhi koi booking ho, sab users ko dikhega
+function listenToBookedSlots() {
+  if (!firebaseReady || !db) return;
+  db.ref('bookings').on('value', (snap) => {
+    const data = snap.val() || {};
+    bookings = Object.values(data);
+    // Agar slot modal open hai toh refresh karo
+    if (document.getElementById('bStep2').style.display !== 'none') {
+      renderSlots();
+    }
+  });
+}
+
+// Firebase mein booking save karo
+async function saveBookingToFirebase(booking) {
+  if (!firebaseReady || !db) {
+    // Fallback: localStorage
+    bookings.push(booking);
+    saveBookings();
+    return;
+  }
+  try {
+    await db.ref('bookings/' + booking.id.replace('#','')).set(booking);
+    console.log('Booking saved to Firebase:', booking.id);
+  } catch(e) {
+    console.log('Firebase save failed, using localStorage');
+    bookings.push(booking);
+    saveBookings();
+  }
+}
+
+// Firebase se bookings load karo (one-time for admin)
+async function loadBookingsFromFirebase() {
+  if (!firebaseReady || !db) return;
+  try {
+    const snap = await db.ref('bookings').once('value');
+    const data = snap.val() || {};
+    bookings = Object.values(data);
+  } catch(e) {
+    console.log('Firebase load failed');
+  }
+}
+
+// Firebase mein status update karo
+async function updateBookingStatusFirebase(bookingId, newStatus) {
+  if (!firebaseReady || !db) return;
+  try {
+    await db.ref('bookings/' + bookingId.replace('#','')).update({ status: newStatus });
+  } catch(e) {
+    console.log('Status update failed on Firebase');
+  }
+}
+
+// ===== INIT =====
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1800);
+  initFirebase();
+  setTimeout(() => {
+    renderPublicBookedSlots();
+    adjustNavbarPosition();
+    listenToMyBookings();
+  }, 500);
+});
+const $ = id => document.getElementById(id);
+
+// Dynamic sticky header adjustment
+function adjustNavbarPosition() {
+  const banner = $('offerBanner');
+  const nav = $('navbar');
+  const scrolled = window.scrollY > 30;
+  nav.classList.toggle('scrolled', scrolled);
+  if (banner && banner.style.display !== 'none' && !scrolled) {
+    nav.style.top = banner.offsetHeight + 'px';
+    nav.classList.add('with-banner');
+  } else {
+    nav.style.top = '0';
+    nav.classList.remove('with-banner');
+  }
+}
+window.addEventListener('resize', adjustNavbarPosition);
+window.addEventListener('scroll', adjustNavbarPosition);
+
+// CURSOR
+const cur=$('cursor'),ring=$('cursor-ring');
+if(window.innerWidth>768){
+  document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'},60)});
+  document.querySelectorAll('a,button,.tab,.bbtn,.gbtn,.hero-dot,.gdot,.star-row span,.slot-btn,.qty-btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='50px';ring.style.height='50px'});
+    el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='36px';ring.style.height='36px'});
+  });
+}
+
+// NAV
+// Scroll and position are handled by adjustNavbarPosition listener above
+
+// MOBILE MENU
+function toggleMobile(){const h=$('ham'),m=$('mobileMenu');h.classList.toggle('open');m.classList.toggle('open')}
+function closeMobile(){$('ham').classList.remove('open');$('mobileMenu').classList.remove('open')}
+
+// HERO SLIDER
+let hi=0;const hs=document.querySelectorAll('.hero-slide'),hd=document.querySelectorAll('.hero-dot');
+function goHero(n){hs[hi].classList.remove('active');hd[hi].classList.remove('active');hi=n;hs[hi].classList.add('active');hd[hi].classList.add('active')}
+setInterval(()=>goHero((hi+1)%hs.length),3500);
+
+// GALLERY
+const gt=$('gTrack'),gs=gt.querySelectorAll('.g-slide'),mob=window.innerWidth<=768,vc=mob?1:3,tsl=gs.length;
+let gi=0;const gd=$('gDots');
+for(let i=0;i<tsl;i++){const d=document.createElement('div');d.className='gdot'+(i===0?' active':'');d.onclick=()=>gotoG(i);gd.appendChild(d)}
+function gotoG(n){gi=Math.max(0,Math.min(n,tsl-vc));gt.style.transform='translateX(-'+(gi*(gs[0].offsetWidth+3))+'px)';document.querySelectorAll('.gdot').forEach((d,i)=>d.classList.toggle('active',i===gi))}
+function moveG(dir){gotoG(gi+dir<0?tsl-vc:gi+dir>tsl-vc?0:gi+dir)}
+let ag=setInterval(()=>moveG(1),2200);
+gt.addEventListener('mouseenter',()=>clearInterval(ag));
+gt.addEventListener('mouseleave',()=>{ag=setInterval(()=>moveG(1),2200)});
+
+// MENU DATA
+const menuData=[
+  {c:'starters',t:'non',n:'Chicken Lollipop',d:'Crispy glazed lollipops with garlic-chilli sauce',p:180,i:6},
+  {c:'starters',t:'non',n:'Crispy Chicken Bites',d:'Juicy chicken with curry leaves & two chutneys',p:160,i:6},
+  {c:'starters',t:'veg',n:'Paneer Tikka',d:'Marinated cottage cheese grilled to perfection',p:150,i:3},
+  {c:'starters',t:'veg',n:'Veg Momos',d:'Steamed dumplings with spicy red chutney',p:100,i:3},
+  {c:'shakes',t:'veg',n:'Loaded Freakshake',d:'Sprinkles, chocolate bars & whipped cream',p:150,i:4},
+  {c:'shakes',t:'veg',n:'KitKat Mason Shake',d:'Mason jar shake with KitKat & chocolate drizzle',p:140,i:9},
+  {c:'shakes',t:'veg',n:'Oreo Cold Coffee',d:'Chilled coffee blended with Oreo & chocolate sauce',p:120,i:1},
+  {c:'mocktails',t:'veg',n:'Blue Lagoon',d:'Electric blue mocktail with lime & fresh mint',p:110,i:1},
+  {c:'mocktails',t:'veg',n:'Orange Spritz',d:'Fresh orange juice in elegant wine glasses',p:100,i:5},
+  {c:'mocktails',t:'veg',n:'Foresta Special',d:'Tropical fruit blend with a citrus twist',p:120,i:7},
+  {c:'mains',t:'non',n:'Butter Chicken',d:'Creamy tomato curry with tender chicken',p:220,i:3},
+  {c:'mains',t:'veg',n:'Paneer Butter Masala',d:'Luscious tomato-cream gravy with soft paneer',p:180,i:3},
+  {c:'mains',t:'non',n:'Mutton Curry',d:'Slow-cooked mutton in aromatic whole spices',p:280,i:3},
+  {c:'mains',t:'veg',n:'Dal Tadka',d:'Yellow dal with smoky tempering',p:100,i:3},
+];
+const imgMap={1:'images/image_02.jpg',3:'images/image_03.jpg',4:'images/image_08.jpg',5:'images/image_05.jpg',6:'images/image_04.jpg',7:'images/image_07.jpg',9:'images/image_09.jpg'};
+const catCounts={};
+menuData.forEach(i=>{catCounts[i.c]=(catCounts[i.c]||0)+1});
+let mf='all';
+// Build tabs
+const tabsEl=$('menuTabs');
+[['all','All'],['starters','Starters'],['mains','Mains'],['shakes','Shakes'],['mocktails','Mocktails']].forEach(([f,label])=>{
+  const b=document.createElement('button');b.className='tab'+(f==='all'?' active':'');
+  b.innerHTML=label+(f!=='all'&&catCounts[f]?'<span class="badge">'+catCounts[f]+'</span>':'');
+  b.onclick=()=>filterMenu(f,b);tabsEl.appendChild(b);
+});
+function filterMenu(f,b){mf=f;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');renderMenu()}
+function renderMenu(){
+  const items=mf==='all'?menuData:menuData.filter(i=>i.c===mf);
+  $('menuGrid').innerHTML=items.map(it=>`<div class="mc"><div class="mci"><img src="${imgMap[it.i]}" alt="${it.n}" loading="lazy"><div class="vb ${it.t}"></div></div><div class="mcb"><div class="mcc">${it.c}</div><div class="mcn">${it.n}</div><div class="mcd">${it.d}</div><div class="mcf"><div class="mcp">&#8377;${it.p}</div><button class="add-cart" onclick="addToCart('${it.n}','${it.p}',this)">+ Add</button></div></div></div>`).join('');
+}
+renderMenu();
+
+// CART
+let cart={};
+function addToCart(name,price,btn){
+  cart[name]={price:parseInt(price),qty:(cart[name]?.qty||0)+1};
+  updateCartUI();
+  btn.textContent='Added ✓';btn.classList.add('added');
+  setTimeout(()=>{btn.textContent='+ Add';btn.classList.remove('added')},1200);
+}
+function updateCartUI(){
+  const total=Object.keys(cart).length;
+  const el=$('cartBubble');
+  el.style.display=total>0?'flex':'none';
+  $('cartCount').textContent=Object.values(cart).reduce((a,i)=>a+i.qty,0);
+}
+function openCart(){
+  renderCart();
+  $('cartView').style.display='block';
+  $('orderFormView').style.display='none';
+  $('orderSuccess').style.display='none';
+  $('cartOverlay').classList.add('open');
+}
+function renderCart(){
+  const keys=Object.keys(cart);
+  if(keys.length===0){$('cartItems').innerHTML='<div class="empty-cart">Cart khali hai! Menu se items add karo.</div>';$('cartTotalEl').textContent='&#8377;0';return}
+  let total=0;
+  $('cartItems').innerHTML=keys.map(name=>{
+    const item=cart[name];total+=item.price*item.qty;
+    return `<div class="cart-item"><div><div class="ci-name">${name}</div><div class="ci-price">&#8377;${item.price} each</div></div><div class="ci-qty"><button class="qty-btn" onclick="changeQty('${name}',-1)">-</button><span style="color:var(--cream);min-width:20px;text-align:center">${item.qty}</span><button class="qty-btn" onclick="changeQty('${name}',1)">+</button></div></div>`;
+  }).join('');
+  $('cartTotalEl').innerHTML='&#8377;'+total;
+}
+function changeQty(name,d){
+  cart[name].qty+=d;
+  if(cart[name].qty<=0)delete cart[name];
+  updateCartUI();renderCart();
+}
+function goToOrderForm(){
+  if(Object.keys(cart).length===0){alert('Cart khali hai!');return}
+  $('cartView').style.display='none';
+  $('orderFormView').style.display='block';
+}
+function placeOrder(){
+  const n=$('oName').value.trim(),p=$('oPhone').value.trim(),a=$('oAddr').value.trim();
+  if(!n||!a){alert('Naam aur address zaroor bharo!');return}
+  if(!validatePhone(p)){$('oPhoneErr').style.display='block';return}
+  $('oPhoneErr').style.display='none';
+  const items=Object.entries(cart).map(([name,i])=>`${name} x${i.qty} = &#8377;${i.price*i.qty}`).join('\n');
+  const total=Object.values(cart).reduce((a,i)=>a+i.price*i.qty,0);
+  const note=$('oNote').value.trim();
+  const msg=`*Food Order - Vishal The Jail Restro*\n\nName: ${n}\nPhone: ${p}\nAddress: ${a}\n\nOrder:\n${items}\n\nTotal: &#8377;${total}${note?'\n\nNote: '+note:''}\n\n_Website se order_`;
+  window.open('https://wa.me/919170912964?text='+encodeURIComponent(msg),'_blank');
+  cart={};updateCartUI();
+  $('orderFormView').style.display='none';$('orderSuccess').style.display='block';
+}
+
+// PHONE VALIDATION
+function validatePhone(p){const clean=p.replace(/[^0-9]/g,'');return clean.length===10||(clean.length===12&&clean.startsWith('91'))}
+$('bPhone').addEventListener('input',function(){
+  const v=validatePhone(this.value);
+  $('phoneErr').style.display=this.value.length>2&&!v?'block':'none';
+});
+
+// RETURNING CUSTOMER
+function checkReturning(name){
+  const past=JSON.parse(localStorage.getItem('jailBookings')||'[]');
+  const found=past.find(b=>b.name.toLowerCase()===name.toLowerCase());
+  $('returnMsg').style.display=found?'block':'none';
+}
+$('bName').addEventListener('blur',function(){checkReturning(this.value)});
+
+// BOOKINGS STATE
+let bookings=JSON.parse(localStorage.getItem('jailBookings')||'[]');
+function saveBookings(){localStorage.setItem('jailBookings',JSON.stringify(bookings))}
+
+// Publicly visible booked slots section
+function renderPublicBookedSlots() {
+  const container = document.getElementById('publicBookedSlots');
+  if (!container) return;
+  const today = new Date().toISOString().split('T')[0];
+  const todayBookings = bookings.filter(b => b.date >= today && b.status !== 'cancelled');
+  if (todayBookings.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-dim);font-style:italic;text-align:center;padding:16px 0">Abhi koi slot booked nahi hai. Book karo!</p>';
+    return;
+  }
+  // Group by date
+  const grouped = {};
+  todayBookings.forEach(b => {
+    if (!grouped[b.date]) grouped[b.date] = [];
+    grouped[b.date].push(b);
+  });
+  container.innerHTML = Object.entries(grouped).sort().map(([date, bks]) => {
+    const dateStr = new Date(date).toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'});
+    return `<div style="margin-bottom:16px">
+      <div style="font-size:.65rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px">${dateStr}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        ${bks.map(b => `<span style="background:rgba(160,32,32,.2);border:1px solid rgba(160,32,32,.35);color:rgba(224,96,96,.85);padding:4px 12px;font-size:.75rem;letter-spacing:1px">${b.slot} — ${b.room === 'premium' ? 'Premium' : b.room === 'comfort' ? 'Comfort' : 'Sofa'} <span style="color:rgba(201,168,76,.5)">(Booked)</span></span>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// SLOT SYSTEM
+const slots=['10:00 AM','10:45 AM','11:30 AM','12:15 PM','1:00 PM','1:45 PM','2:30 PM','3:15 PM','4:00 PM','4:45 PM','5:30 PM','6:15 PM','7:00 PM','7:45 PM','8:30 PM'];
+function getBookedSlots(room,date){return bookings.filter(b=>b.room===room&&b.date===date&&b.status!=='cancelled').map(b=>b.slot)}
+function isTaken(slot,room,date){
+  const booked=getBookedSlots(room,date);
+  const si=slots.indexOf(slot);
+  return booked.some(bs=>{const bi=slots.indexOf(bs);return Math.abs(si-bi)<=1});
+}
+
+// BOOKING FLOW
+let bStep=1,selSlot='',bId='';
+function genId(){return '#JAIL'+Math.floor(1000+Math.random()*9000)}
+
+function openBooking(room){
+  bStep=1;selSlot='';
+  $('bStep1').style.display='block';$('bStep2').style.display='none';$('bStep3').style.display='none';$('bStep4').style.display='none';$('bSuccess').style.display='none';
+  $('stepIndicator').style.display='flex';$('bSub').style.display='block';
+  updateStepDots(1);
+  if(room){const sel=$('bRoom');for(let o of sel.options){if(o.value===room){o.selected=true;break}}}
+  $('bDate').min=new Date().toISOString().split('T')[0];
+  $('bookingOverlay').classList.add('open');
+}
+
+function bNext1(){
+  const n=$('bName').value.trim(),p=$('bPhone').value.trim(),d=$('bDate').value;
+  if(!n){alert('Naam daalein');return}
+  if(!validatePhone(p)){$('phoneErr').style.display='block';return}
+  if(!d){alert('Date select karo');return}
+  $('bStep1').style.display='none';$('bStep2').style.display='block';
+  $('slotDateDisplay').textContent=new Date(d).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+  $('slotRoomDisplay').textContent=$('bRoom').options[$('bRoom').selectedIndex].text.split('—')[0].trim();
+  renderSlots();updateStepDots(2);
+}
+
+function renderSlots(){
+  const room=$('bRoom').value,date=$('bDate').value;
+  $('slotGrid').innerHTML=slots.map(s=>{
+    const taken=isTaken(s,room,date);
+    return `<button class="slot-btn${taken?' taken':''}" ${taken?'disabled':'onclick="selectSlot(this)"'}>${s}</button>`;
+  }).join('');
+  if(selSlot){document.querySelectorAll('.slot-btn').forEach(b=>{if(b.textContent.trim()===selSlot)b.classList.add('selected')})}
+  initClock();
+}
+ 
+function selectSlot(btn){
+  document.querySelectorAll('.slot-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selSlot=btn.textContent.trim();
+  // Sync clock to selected slot
+  const parts=selSlot.match(/(\d+):(\d+)\s*(AM|PM)/);
+  if(parts){
+    let h=parseInt(parts[1]),m=parseInt(parts[2]),ap=parts[3];
+    clockHour=h;clockMin=m;clockAmPm=ap;
+    updateClockDisplay();
+  }
+  $('clockSelectedTime').textContent='Selected: '+selSlot;
+}
+ 
+// ===== CLOCK SYSTEM =====
+let clockHour=10, clockMin=0, clockAmPm='AM', clockDragging=false;
+ 
+function initClock(){
+  const face=$('clockFace');
+  if(!face||face._clockInit)return;
+  face._clockInit=true;
+  updateClockDisplay();
+  function getAngle(e){
+    const r=face.getBoundingClientRect();
+    const cx=r.left+r.width/2, cy=r.top+r.height/2;
+    const clientX=e.touches?e.touches[0].clientX:e.clientX;
+    const clientY=e.touches?e.touches[0].clientY:e.clientY;
+    let angle=Math.atan2(clientX-cx, cy-clientY)*(180/Math.PI);
+    if(angle<0)angle+=360;
+    return angle;
+  }
+  function applyAngle(angle){
+    // Set hour based on angle (360/12 = 30 deg per hour)
+    let h=Math.round(angle/30)%12;
+    if(h===0)h=12;
+    clockHour=h;
+    // Set minutes based on angle (360/60 = 6 deg per min), snap to 15
+    let m=Math.round(angle/6)%60;
+    m=Math.round(m/15)*15;
+    if(m===60)m=0;
+    clockMin=m;
+    updateClockDisplay();
+  }
+  face.addEventListener('mousedown',e=>{clockDragging=true;applyAngle(getAngle(e))});
+  face.addEventListener('mousemove',e=>{if(clockDragging)applyAngle(getAngle(e))});
+  face.addEventListener('mouseup',()=>clockDragging=false);
+  face.addEventListener('touchstart',e=>{clockDragging=true;applyAngle(getAngle(e))},{passive:true});
+  face.addEventListener('touchmove',e=>{if(clockDragging)applyAngle(getAngle(e))},{passive:true});
+  face.addEventListener('touchend',()=>clockDragging=false);
+  document.addEventListener('mouseup',()=>clockDragging=false);
+}
+ 
+function setAmPm(ap){
+  clockAmPm=ap;
+  $('amBtn').style.background=ap==='AM'?'var(--gold)':'transparent';
+  $('amBtn').style.color=ap==='AM'?'var(--dark)':'var(--text-dim)';
+  $('pmBtn').style.background=ap==='PM'?'var(--gold)':'transparent';
+  $('pmBtn').style.color=ap==='PM'?'var(--dark)':'var(--text-dim)';
+  updateClockDisplay();
+}
+ 
+function updateClockDisplay(){
+  const h=clockHour, m=clockMin, ap=clockAmPm;
+  // Hands update always
+  const hDeg=(h%12)*30+(m*0.5);
+  const mDeg=m*6;
+  const hh=$('clockHourHand'),mh=$('clockMinHand');
+  if(hh)hh.style.transform=`translateX(-50%) rotate(${hDeg}deg)`;
+  if(mh)mh.style.transform=`translateX(-50%) rotate(${mDeg}deg)`;
+  const disp=$('clockDisplay');
+  if(disp)disp.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+  // AM/PM buttons
+  const amB=$('amBtn'),pmB=$('pmBtn');
+  if(amB){amB.style.background=ap==='AM'?'var(--gold)':'transparent';amB.style.color=ap==='AM'?'var(--dark)':'var(--text-dim)';}
+  if(pmB){pmB.style.background=ap==='PM'?'var(--gold)':'transparent';pmB.style.color=ap==='PM'?'var(--dark)':'var(--text-dim)';}
+  // TIME VALIDATION: 10AM to 9PM only
+  let h24=ap==='PM'&&h!==12?h+12:(ap==='AM'&&h===12?0:h);
+  const valid=(h24>10||(h24===10&&m>=0))&&(h24<21||(h24===21&&m===0));
+  const errEl=$('clockTimeErr');
+  const sel=$('clockSelectedTime');
+  if(!valid){
+    if(errEl){errEl.textContent='⚠ Sirf 10:00 AM se 9:00 PM ke beech time select karo';errEl.style.display='block';}
+    if(sel)sel.textContent='';
+    selSlot='';
+    return;
+  }
+  if(errEl)errEl.style.display='none';
+  const timeStr=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+' '+ap;
+  selSlot=timeStr;
+  if(sel)sel.textContent='✓ Selected: '+timeStr;
+  document.querySelectorAll('.slot-btn').forEach(b=>b.classList.remove('selected'));
+  const mi=$('manualTimeInput');
+  if(mi){mi.value=String(h24).padStart(2,'0')+':'+String(m).padStart(2,'0');mi.min='10:00';mi.max='21:00';}
+}
+ 
+function onManualTimeInput(val){
+  if(!val)return;
+  const [h24,m]=val.split(':').map(Number);
+  const ap=h24>=12?'PM':'AM';
+  let h=h24%12; if(h===0)h=12;
+  clockHour=h; clockMin=m; clockAmPm=ap;
+  updateClockDisplay();
+}
+ 
+
+// selectSlot is defined above with clock sync (line ~1163)
+
+let selectedPaymentType = 'advance';
+let totalAmount = 500;
+let advanceAmount = 99;
+
+function bNext2() {
+  if (!selSlot) { $('slotErr').classList.add('show'); return; }
+  $('slotErr').classList.remove('show');
+  bId = genId();
+  
+  const roomVal = $('bRoom').value;
+  if (roomVal === 'premium') {
+    totalAmount = 1000;
+    advanceAmount = 199;
+  } else {
+    totalAmount = 500;
+    advanceAmount = 99;
+  }
+  
+  $('payAdvanceAmountText').textContent = '₹' + advanceAmount;
+  $('payFullAmountText').textContent = '₹' + totalAmount;
+  
+  selectPaymentMethod('advance');
+  
+  $('bBookingId').textContent = bId;
+  updateBookingSummary();
+  
+  $('bStep2').style.display = 'none';
+  $('bStep3').style.display = 'block';
+  updateStepDots(3);
+}
+
+function selectPaymentMethod(method) {
+  selectedPaymentType = method;
+  if (method === 'advance') {
+    $('payAdvanceBtn').classList.add('selected');
+    $('payFullBtn').classList.remove('selected');
+    $('advancePaymentNote').style.display = 'block';
+  } else {
+    $('payAdvanceBtn').classList.remove('selected');
+    $('payFullBtn').classList.add('selected');
+    $('advancePaymentNote').style.display = 'none';
+  }
+  updateBookingSummary();
+}
+
+function updateBookingSummary() {
+  const roomText = $('bRoom').options[$('bRoom').selectedIndex].text.split('—')[0].trim();
+  const dateText = new Date($('bDate').value).toLocaleDateString('en-IN');
+  const payTypeLabel = selectedPaymentType === 'advance' ? 'Advance Payment (Partial)' : 'Full Payment';
+  const payAmountVal = selectedPaymentType === 'advance' ? `₹${advanceAmount}` : `₹${totalAmount}`;
+  
+  $('bSummary').innerHTML = `
+    <div class="bs-row"><span class="label">Booking ID</span><span class="value gold">${bId}</span></div>
+    <div class="bs-row"><span class="label">Room</span><span class="value">${roomText}</span></div>
+    <div class="bs-row"><span class="label">Name</span><span class="value">${$('bName').value}</span></div>
+    <div class="bs-row"><span class="label">Phone</span><span class="value">${$('bPhone').value}</span></div>
+    <div class="bs-row"><span class="label">Date</span><span class="value">${dateText}</span></div>
+    <div class="bs-row"><span class="label">Time Slot</span><span class="value">${selSlot}</span></div>
+    <div class="bs-row"><span class="label">Duration</span><span class="value">2.5 Hours</span></div>
+    <div class="bs-row"><span class="label">Payment Type</span><span class="value">${payTypeLabel}</span></div>
+    <div class="bs-row"><span class="label">Amount to Pay</span><span class="value gold">${payAmountVal}</span></div>
+  `;
+}
+
+function bNext3() {
+  const payAmountVal = selectedPaymentType === 'advance' ? `₹${advanceAmount}` : `₹${totalAmount}`;
+  $('advAmount').innerHTML = payAmountVal;
+  
+  const screenshotNote = $('bStep4').querySelector('.info-box');
+  if (selectedPaymentType === 'advance') {
+    screenshotNote.innerHTML = `⚠️ <strong>Note:</strong> Aapki booking advance payment ke saath confirm hui hai. Slot start hone ke 30 min ke andar restaurant mein remaining payment karna zaroori hai — warna booking automatically cancel ho jayegi aur slot doosre ke liye open ho jaiga.<br><br>Scan karke payment screenshot WhatsApp par bhejein: <strong>+91 91709 12964</strong>`;
+  } else {
+    screenshotNote.innerHTML = `✓ Scan karke full payment screenshot WhatsApp par bhejein: <strong>+91 91709 12964</strong> to confirm your slot!`;
+  }
+  
+  $('bStep3').style.display='none';
+  $('bStep4').style.display='block';
+  updateStepDots(4);
+}
+
+function bBack(from){
+  if(from===1){$('bStep2').style.display='none';$('bStep1').style.display='block';updateStepDots(1)}
+  else if(from===2){$('bStep3').style.display='none';$('bStep2').style.display='block';updateStepDots(2)}
+  else if(from===3){$('bStep4').style.display='none';$('bStep3').style.display='block';updateStepDots(3)}
+}
+
+async function bComplete(){
+  const room=$('bRoom').options[$('bRoom').selectedIndex].text;
+  const payTypeLabel = selectedPaymentType === 'advance' ? 'Advance Payment (Partial)' : 'Full Payment';
+  const payAmountVal = selectedPaymentType === 'advance' ? `₹${advanceAmount}` : `₹${totalAmount}`;
+  
+  const nb={
+    id: bId,
+    name: $('bName').value,
+    phone: $('bPhone').value,
+    room: $('bRoom').value,
+    date: $('bDate').value,
+    slot: selSlot,
+    status: 'pending',
+    paymentType: selectedPaymentType,
+    paidAmount: selectedPaymentType === 'advance' ? advanceAmount : totalAmount,
+    time: Date.now()
+  };
+  
+  await saveBookingToFirebase(nb);
+  renderPublicBookedSlots();
+  
+  // Store booking ID locally for owner status real-time listeners
+  let myBookings = JSON.parse(localStorage.getItem('myJailBookings') || '[]');
+  myBookings.push({ id: bId, status: 'pending', room: nb.room, date: nb.date, slot: nb.slot });
+  localStorage.setItem('myJailBookings', JSON.stringify(myBookings));
+  
+  let msg=`*Room Booking - Vishal The Jail Restro*\n\n`;
+  msg += `*Booking ID:* ${bId}\n`;
+  msg += `*Room:* ${room.split('—')[0].trim()}\n`;
+  msg += `*Name:* ${nb.name}\n`;
+  msg += `*Phone:* ${nb.phone}\n`;
+  msg += `*Date:* ${new Date(nb.date).toLocaleDateString('en-IN')}\n`;
+  msg += `*Time:* ${nb.slot}\n`;
+  msg += `*Payment Type:* ${payTypeLabel}\n`;
+  msg += `*Paid Amount:* ${payAmountVal}\n\n`;
+  
+  if (selectedPaymentType === 'advance') {
+    msg += `_Note: 30 min me remaining payment nahi kiya toh booking automatically cancel ho jayegi._\n\n`;
+  }
+  msg += `_Website se booking receipt_`;
+  
+  window.open('https://wa.me/919170912964?text='+encodeURIComponent(msg),'_blank');
+  
+  $('bStep4').style.display='none';
+  $('bSuccess').style.display='block';
+  $('stepIndicator').style.display='none';
+  $('bSub').style.display='none';
+  
+  let successHtml = `
+    <span class="big-check" style="color:var(--gold); font-size:4.5rem; display:block; margin-bottom:16px">🎉</span>
+    <h3 style="font-family:'Playfair Display',serif; color:var(--gold); font-size:1.8rem; margin-bottom:12px">Thank You, ${nb.name}!</h3>
+    <p style="font-size:1rem; color:var(--text-light); margin-bottom:20px; font-style:italic">Aapki booking request register ho gayi hai.</p>
+    
+    <div style="background:var(--dark3); border:1px solid rgba(201,168,76,.2); padding:20px; margin:24px 0; text-align:left">
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--gold); letter-spacing:4px; text-align:center; margin-bottom:14px; border-bottom:1px solid rgba(201,168,76,.1); padding-bottom:8px">
+        BOOKING ID: ${bId}
+      </div>
+      <div style="font-size:.9rem; line-height:1.8; color:var(--cream)">
+        <strong>Room:</strong> ${room.split('—')[0].trim()}<br>
+        <strong>Date:</strong> ${new Date(nb.date).toLocaleDateString('en-IN')}<br>
+        <strong>Slot:</strong> ${nb.slot}<br>
+        <strong>Payment Method:</strong> ${payTypeLabel} (${payAmountVal})<br>
+        <strong>Status:</strong> <span style="color:var(--gold); font-weight:bold">Pending Approval</span>
+      </div>
+    </div>
+  `;
+  
+  if (selectedPaymentType === 'advance') {
+    successHtml += `
+      <div style="background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.15); padding:12px; margin-bottom:20px; font-size:.85rem; color:var(--text-light); border-radius:4px; text-align:left">
+        ⚠️ <strong>30-Min Grace Rule:</strong> Please ensure you arrive within 30 minutes of your booked slot time (${nb.slot}) to pay the remaining balance. Otherwise, the booking will be auto-cancelled and the slot will reopen for other guests.
+      </div>
+    `;
+  }
+  
+  successHtml += `
+    <p style="color:var(--text-dim); font-size:.9rem; line-height:1.6">
+      Please send the payment screenshot to WhatsApp: <strong>+91 91709 12964</strong> to confirm your slot.
+    </p>
+    <button class="btn btn-solid" style="margin-top:24px; padding:10px 24px" onclick="closeOverlay('bookingOverlay')">Close</button>
+  `;
+  
+  $('bSuccess').innerHTML = successHtml;
+  
+  // Start checking for status changes dynamically
+  listenToMyBookings();
+}
+
+function checkStatusPublic() {
+  const checkId = $('statusCheckId').value.trim().toUpperCase();
+  const resultDiv = $('statusCheckResult');
+  
+  if (!checkId) {
+    alert('Please enter a Booking ID');
+    return;
+  }
+  
+  const cleanId = checkId.startsWith('#') ? checkId : '#' + checkId;
+  const booking = bookings.find(b => b.id === cleanId);
+  
+  resultDiv.style.display = 'block';
+  
+  if (!booking) {
+    resultDiv.innerHTML = `<p style="color:#e06060;font-style:italic">⚠ No booking found for ID <strong>${cleanId}</strong>. Please check your ID and try again.</p>`;
+    return;
+  }
+  
+  let statusBadgeClass = 'pending';
+  let statusText = 'Pending Approval';
+  if (booking.status === 'confirmed') {
+    statusBadgeClass = 'confirmed';
+    statusText = 'Confirmed';
+  } else if (booking.status === 'cancelled') {
+    statusBadgeClass = 'cancelled';
+    statusText = 'Cancelled';
+  }
+  
+  const dateStr = new Date(booking.date).toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+  const roomLabel = booking.room === 'premium' ? 'Premium Room' : booking.room === 'comfort' ? 'Comfort Room' : 'Sofa Suite';
+  
+  let notesHtml = '';
+  if (booking.status === 'confirmed') {
+    notesHtml = `<p style="color:#4caf50;font-size:.82rem;margin-top:8px">✓ Aapki booking confirm ho chuki hai! We look forward to welcoming you.</p>`;
+  } else if (booking.status === 'pending') {
+    notesHtml = `<p style="color:var(--gold);font-size:.82rem;margin-top:8px">⌛ Owner approval is pending. Confirm karne ke liye payment screenshot WhatsApp par share karein.</p>`;
+  } else if (booking.status === 'cancelled') {
+    notesHtml = `<p style="color:#e06060;font-size:.82rem;margin-top:8px">✕ Yeh booking cancel ho chuki hai.</p>`;
+  }
+  
+  resultDiv.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(201,168,76,.1);padding-bottom:8px;margin-bottom:8px">
+      <span style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);letter-spacing:2px">${booking.id}</span>
+      <span class="status-badge ${booking.status}" style="font-size:.7rem;padding:3px 8px">${statusText}</span>
+    </div>
+    <div style="font-size:.88rem;line-height:1.7;color:var(--text-light)">
+      <strong>Room:</strong> ${roomLabel}<br>
+      <strong>Date:</strong> ${dateStr}<br>
+      <strong>Time Slot:</strong> ${booking.slot}<br>
+      <strong>Customer:</strong> ${booking.name}
+    </div>
+    ${notesHtml}
+  `;
+}
+
+function listenToMyBookings() {
+  const myBks = JSON.parse(localStorage.getItem('myJailBookings') || '[]');
+  if (myBks.length === 0) return;
+  
+  if (firebaseReady && db) {
+    myBks.forEach(myB => {
+      db.ref('bookings/' + myB.id.replace('#','')).on('value', (snap) => {
+        const serverBooking = snap.val();
+        if (serverBooking && serverBooking.status !== myB.status) {
+          showStatusChangedPopup(serverBooking);
+          myB.status = serverBooking.status;
+          localStorage.setItem('myJailBookings', JSON.stringify(myBks));
+        }
+      });
+    });
+  } else {
+    // Poll local storage bookings for status changes if Firebase is off
+    if (window._myBookingsInterval) clearInterval(window._myBookingsInterval);
+    window._myBookingsInterval = setInterval(() => {
+      const allBookings = JSON.parse(localStorage.getItem('jailBookings') || '[]');
+      const currentMyBks = JSON.parse(localStorage.getItem('myJailBookings') || '[]');
+      let changed = false;
+      
+      currentMyBks.forEach(myB => {
+        const found = allBookings.find(b => b.id === myB.id);
+        if (found && found.status !== myB.status) {
+          showStatusChangedPopup(found);
+          myB.status = found.status;
+          changed = true;
+        }
+      });
+      if (changed) {
+        localStorage.setItem('myJailBookings', JSON.stringify(currentMyBks));
+      }
+    }, 3000);
+  }
+}
+
+function showStatusChangedPopup(booking) {
+  const overlay = $('statusNotifyOverlay');
+  const content = $('statusNotifyContent');
+  if (!overlay || !content) return;
+  
+  let emoji = '🎉';
+  let title = 'Booking Confirmed!';
+  let color = 'var(--gold)';
+  let desc = `Aapki booking for <strong>${booking.room.toUpperCase()}</strong> on <strong>${new Date(booking.date).toLocaleDateString('en-IN')}</strong> at <strong>${booking.slot}</strong> confirm ho gayi hai!`;
+  
+  if (booking.status === 'cancelled') {
+    emoji = '⚠';
+    title = 'Booking Cancelled';
+    color = '#e06060';
+    desc = `Aapki booking ID <strong>${booking.id}</strong> cancel ho gayi hai.`;
+  }
+  
+  content.innerHTML = `
+    <span style="font-size:3.5rem; display:block; margin-bottom:12px">${emoji}</span>
+    <h3 style="font-family:'Playfair Display',serif; color:${color}; font-size:1.6rem; margin-bottom:8px">${title}</h3>
+    <div style="font-size:1.8rem; font-family:'Bebas Neue',sans-serif; color:var(--gold); letter-spacing:3px; margin:12px 0; border:1px dashed rgba(201,168,76,.3); padding:8px">${booking.id}</div>
+    <p style="color:var(--text-light); font-size:.95rem; line-height:1.6; margin-bottom:20px">${desc}</p>
+    <button class="btn btn-solid" style="padding:10px 24px" onclick="closeOverlay('statusNotifyOverlay')">Okay</button>
+  `;
+  overlay.classList.add('open');
+}
+
+function updateStepDots(active){
+  [1,2,3,4].forEach(n=>{
+    const d=$('sdot'+n);
+    d.classList.remove('active','done');
+    if(n<active)d.classList.add('done');
+    else if(n===active)d.classList.add('active');
+  });
+}
+
+// OVERLAYS
+function closeOverlay(id){$(id).classList.remove('open')}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')}));
+
+// REVIEWS
+let revs=[
+  {n:'Rahul Singh',c:'Ballia',s:5,t:'Ekdum mast jagah! Khana bahut tasty tha aur room bhi kaafi acha tha.',d:'March 2025'},
+  {n:'Priya Verma',c:'Varanasi',s:5,t:'Jail ka concept itna unique hai. Atmosphere bilkul alag level ka hai.',d:'February 2025'},
+  {n:'Amit Kumar',c:'Gorakhpur',s:4,t:'Good food, good service. Blue Lagoon aur Chicken Bites best the.',d:'January 2025'},
+];
+let uStar=0;
+function renderRevs(){$('revGrid').innerHTML=revs.map(r=>`<div class="revc"><div class="rs">${'&#9733;'.repeat(r.s)+'&#9734;'.repeat(5-r.s)}</div><div class="rt">"${r.t}"</div><div class="ra">${r.n}</div><div class="rd2">${r.c} &middot; ${r.d}</div></div>`).join('')}
+renderRevs();
+function setStar(v){uStar=v;document.querySelectorAll('.star-row span').forEach((s,i)=>s.classList.toggle('on',i<v))}
+function submitRev(){
+  const n=$('rName').value.trim(),c=$('rCity').value.trim(),t=$('rText').value.trim();
+  if(!n||!t||!uStar){alert('Naam, review aur rating fill karo!');return}
+  revs.unshift({n,c:c||'India',s:uStar,t,d:'Just now'});renderRevs();
+  $('rName').value='';$('rCity').value='';$('rText').value='';
+  uStar=0;document.querySelectorAll('.star-row span').forEach(s=>s.classList.remove('on'));
+  alert('Review submit ho gaya! &#11088;');
+}
+
+// ADMIN
+const ADMIN_PASS='jail2025';
+async function openAdmin(){
+  $('adminLogin').style.display='block';$('adminDash').style.display='none';
+  $('adminPassInput').value='';$('adminErr').classList.remove('show');
+  $('adminOverlay').classList.add('open');
+  if(firebaseReady) await loadBookingsFromFirebase();
+}
+function checkAdminPass(){
+  if($('adminPassInput').value===ADMIN_PASS){
+    $('adminLogin').style.display='none';$('adminDash').style.display='block';renderAdminTable();
+  }else{$('adminErr').classList.add('show')}
+}
+function renderAdminTable(){
+  $('totalBookings').textContent=bookings.length;
+  if(bookings.length===0){$('adminBody').innerHTML='';$('noBookings').style.display='block';return}
+  $('noBookings').style.display='none';
+  $('adminBody').innerHTML=bookings.map((b,i)=>`<tr><td style="color:var(--gold);font-family:'Bebas Neue',sans-serif;letter-spacing:2px">${b.id}</td><td>${b.name}</td><td style="text-transform:capitalize">${b.room}</td><td>${new Date(b.date).toLocaleDateString('en-IN')}</td><td>${b.slot}</td><td><span class="status-badge ${b.status}">${b.status}</span></td><td><button class="toggle-status" onclick="toggleStatus(${i})">Change</button></td></tr>`).join('');
+}
+async function toggleStatus(i){
+  const statuses=['pending','confirmed','cancelled'];
+  const cur=statuses.indexOf(bookings[i].status);
+  bookings[i].status=statuses[(cur+1)%statuses.length];
+  saveBookings();
+  await updateBookingStatusFirebase(bookings[i].id, bookings[i].status);
+  renderAdminTable();
+  renderPublicBookedSlots();
+}
+function clearAllBookings(){if(confirm('Sare bookings delete karein?')){bookings=[];saveBookings();renderAdminTable()}}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
